@@ -1,0 +1,186 @@
+<title>Nook 雷达 2026-12-02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版式：一列简报，宽 880px。每个条目是标题、副标题（意义）加六栏：What、Why、How、Who、When、Action。 */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1b2321; --muted:#5d6966; --line:#dde2df; --wash:#eef1ef;
+  --accent:#1f5f58; --prod:#8a4b9c;
+  --zs:#2f7d5b; --zs-bg:#e3f1ea; --dj:#3d55a3; --dj-bg:#e6eaf7; --sm:#a1701c; --sm-bg:#f6ecd8;
+  --f-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.35}
+h1{font-size:34px;font-weight:900;margin:8px 0 16px}
+h2{font-size:22px;font-weight:900;margin-bottom:16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .count{font:400 13px var(--f-body);color:var(--muted)}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1.5 var(--f-data);letter-spacing:.06em;color:var(--muted)}
+.thesis{margin:0;font-family:var(--f-display);font-size:18px;font-weight:600;line-height:1.75;padding-left:16px;border-left:4px solid var(--accent)}
+.chip{display:inline-flex;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap}
+.zs{color:var(--zs);background:var(--zs-bg)}.dj{color:var(--dj);background:var(--dj-bg)}.sm{color:var(--sm);background:var(--sm-bg)}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted)}
+.new{font-size:11px;color:var(--accent)}
+.ind{font-size:12px;color:var(--accent);background:var(--wash);border-radius:4px;padding:0 6px}
+.must-no{font:700 13px var(--f-data);color:var(--accent)}
+.musts{display:grid;gap:16px}
+.must{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:18px 22px;display:grid;gap:10px;scroll-margin-top:72px}
+.must.prod{border-top-color:var(--prod)}.must.prod .must-no{color:var(--prod)}
+.must h3{font-size:20px;font-weight:900}
+.w6{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:8px 14px}
+.w6 dt{font:700 13px/1.6 var(--f-data);color:var(--accent);padding-top:2px}
+.must.prod .w6 dt{color:var(--prod)}
+.w6 dt small{display:block;font:400 12px var(--f-body);color:var(--muted)}
+.w6 dd{margin:0;font-size:14.5px}
+.src{margin:0;font-size:13px;color:var(--muted);padding-top:8px;border-top:1px dashed var(--line)}
+.items{display:grid;gap:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;scroll-margin-top:72px}
+.item summary{cursor:pointer;list-style:none;padding:12px 18px;display:grid;gap:4px}
+.item summary::-webkit-details-marker{display:none}
+.item summary .c{font-weight:700;font-size:15.5px}
+.item summary .c::before{content:"▸";color:var(--muted);margin-right:8px;display:inline-block;transition:transform .15s}
+.item[open] summary .c::before{transform:rotate(90deg)}
+.item summary .item-meta{padding-left:20px}
+.so{margin:0;color:var(--muted);font-size:15px}
+.must .so{margin-top:-6px}
+.item summary .so{padding-left:20px;font-size:14px}
+.item[open] summary{border-bottom:1px solid var(--line)}
+.item .w6,.item .src{margin:12px 18px}
+.item .src{margin-top:0}
+.acts{margin:0;padding-left:22px;display:grid;gap:8px}
+.acts li{font-size:14.5px}.acts a{font-weight:700;margin-right:8px;text-decoration:none}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--muted);background:var(--wash);padding:8px 10px;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.num{font-family:var(--f-data)}
+details>summary{cursor:pointer}
+@media (max-width:640px){h1{font-size:26px}.w6{grid-template-columns:1fr;gap:0}.w6 dd{margin-bottom:8px}}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">2026-12-02 周三 · 11-28 至 12-02 · 10 条</div>
+  <h1>AI 挖漏洞已快过打补丁，加密和固件都得备好替换</h1>
+  <p class="thesis">Anthropic 公开了一种针对 ML-KEM 底层格问题的量子攻击，规模大到无法执行，密码学家仍预计它会被改进。同一天披露的服务器固件漏洞藏了 18 年，Anthropic 和 Google 用各自的模型几乎同时找到，补丁装到机器上还要几个月。</p>
+</header>
+<section aria-labelledby="s-must">
+  <h2 id="s-must">本期必看</h2>
+  <div class="musts">
+  <article class="must" id="i-lattice">
+    <div class="item-meta"><span class="must-no">技术 1</span><span class="chip dj">懂劲</span><span class="ind">金融</span><span class="name">格密码的量子攻击</span></div>
+    <h3>Anthropic｜模型找到格密码的量子攻击</h3>
+    <p class="so">离实用差得极远，但后量子迁移得按可替换来设计</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 发布四篇格密码（Lattice Cryptography）理论论文。主结果是一个量子准多项式时间算法，能攻击部分 Ring-LWE 和 Module-LWE 问题。NIST 2024 年定稿的后量子标准 ML-KEM（FIPS 203，密钥协商）和 ML-DSA（FIPS 204，数字签名）都建在这类问题上。</dd><dt>Why<small>为什么重要</small></dt><dd>21 位密码学家组成的密码事件评审组（CIRG）评估后说，这个攻击用在现行标准上的代价是“天文级”的：即使 2<sup>1000</sup> 次量子操作，也远不够攻破最小参数的 ML-KEM-512 和 ML-DSA-44。它的分量在渐近意义上：标准若按某种方式放大，量子安全性的增长比原先以为的慢得多。评审组还认为，近期有理由预期这个攻击会被改进。英格兰银行 11-26 的《金融稳定报告》已把前沿 AI 和量子计算并列为加密风险。周末网上盛传“AI 公司破解了 RSA-2048”，这次发布与 RSA 无关。</dd><dt>How<small>怎么做的</small></dt><dd>据 CIRG 转述，Anthropic 没有找到对主流格密码的任何经典攻击改进，对非结构化格也没有找到量子攻击改进，其余几篇论文反而加强了非结构化格的理论基础。ML-KEM 和 ML-DSA 提高安全级别靠增加模块的秩 k，单个分量的维度 n 固定为 256；新攻击的加速出现在 n 增大时。Anthropic 11-16 先把结果交给部分评审组成员，相关形式化证明放在 GitHub 的 anthropics/formal-math 仓库。局限：Anthropic 的原文没有读到，以上以 CIRG 声明为准；“由未发布的 Claude 模型找到”和“132 条主要命题有 Lean 4 证明”来自 Aragon Research 的转述。</dd><dt>Who<small>谁</small></dt><dd>Anthropic；CIRG 成员包括 Dan Boneh、Matthew Green、Chris Peikert、Vinod Vaikuntanathan 等。</dd><dt>When<small>什么时候</small></dt><dd>11-30 发布，CIRG 同日发表初步评估。</dd><dt>Action<small>怎么用</small></dt><dd>CIRG 的建议可以直接照做：继续向后量子迁移，按应用能承受的最高安全级别选参数，用不同数学基础的混合方案，系统设计成能快速替换单个算法。</dd></dl>
+    <p class="src">原文：<a href="https://cirg.org/statements/1/" lang="en">Initial Assessment of Anthropic’s Findings on Lattice Cryptography</a>（CIRG），11-30；<a href="https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026" lang="en">Financial Stability Report, November 2026</a>（英格兰银行），11-26；<a href="https://aragonresearch.com/post-quantum-cryptography-crypto-agility/" lang="en">Post-Quantum Cryptography After Anthropic’s Lattice Result</a>（Aragon Research），12-01；<a href="https://www.pymnts.com/news/artificial-intelligence/2026/ai-math-breakthroughs-put-bank-encryption-on-notice/" lang="en">AI Math Breakthroughs Put Bank Encryption on Notice</a>（PYMNTS），11-30</p>
+  </article>
+  <article class="must" id="i-edk2">
+    <div class="item-meta"><span class="must-no">技术 2</span><span class="chip dj">懂劲</span><span class="name">18 年的固件漏洞</span></div>
+    <h3>Anthropic｜藏了 18 年的服务器固件漏洞</h3>
+    <p class="so">两家用模型同时找到，补丁装上机器要几个月</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 前沿红队用一个未发布的内部研究模型分析 EDK II 的网络代码，找到 CVE-2026-97631：网络启动（PXE）驱动里的远程代码执行漏洞，CVSS 4.0 评分 9.5。EDK II 是大多数服务器固件的开源底座。</dd><dt>Why<small>为什么重要</small></dt><dd>出问题的代码 2008 年 4 月写入，此后经过维护者修改、审计和模糊测试，一直留在每个版本里。Google 的团队用自家模型几乎同时独立找到了它。Anthropic 的判断是：AI 把发现、验证、写补丁缩短到几小时或几天，攻击者也享受同样的提速，还能从公开补丁倒推出漏洞，而固件更新到终端机器上仍要几个月。</dd><dt>How<small>怎么做的</small></dt><dd>机器网络启动时，攻击者送来一个构造好的 ICMP 错误报文，就能破坏固件内存，在操作系统和安全启动（Secure Boot）生效之前执行代码。EDK II 把 ICMP 错误逐片复制进一个 504 字节的固定字段，循环里有两处错误：总长超限后复制的是超出的字节数，指针按累计总长而不是本次长度前移。Claude 写了补丁，团队验证后交给维护者，10-15 合入了改进版。固件要经芯片厂商、BIOS 厂商、整机厂商层层打包，每个机型单独出镜像，所以慢。</dd><dt>Who<small>谁</small></dt><dd>Anthropic 前沿红队（Alex Matrosov），Google 的团队，经 Linux 基金会和 OpenSSF 发起的 Akrites 协调披露。</dd><dt>When<small>什么时候</small></dt><dd>9 月初发现，10-15 合入补丁，11-30 公开。</dd><dt>Action<small>怎么用</small></dt><dd>自管机房的，隔离装机用的网络，不需要网络启动的机器关掉它，并向服务器厂商要这个 CVE 的固件更新时间。</dd></dl>
+    <p class="src">原文：<a href="https://red.anthropic.com/research/server-firmware-vulnerability" lang="en">Finding and fixing an 18-year-old vulnerability in server firmware</a>（Anthropic），11-30</p>
+  </article>
+  <article class="must prod" id="i-projects">
+    <div class="item-meta"><span class="must-no">产品 1</span><span class="chip zs">招熟</span><span class="name">一个对话管多条线程</span></div>
+    <h3>Claude｜项目改成一个协调对话加多线程</h3>
+    <p class="so">需求都丢进一个对话，自动拆成并行的线程</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>重新设计的 Claude projects 向 Team 和 Enterprise 计划开放公测。每个项目有一个主对话，叫协调者（Coordinator），用户把每个需求和修改丢进来，Claude 把每件事分进单独的线程并行处理。</dd><dt>Why<small>为什么重要</small></dt><dd>原来的项目只是装对话的文件夹，每个对话要自己开。新形态把“拆任务、派活、汇总”交给模型：新线程自动继承项目指令，云端线程还读项目记忆，已做的决定会带到后面的工作里，合上电脑也照样跑。完成了什么、哪里要人拍板，都汇总在一处。</dd><dt>How<small>怎么做的</small></dt><dd>官方举的例子：准备一次发布，落地页、客服 FAQ、公告邮件各开一个线程；给所有仓库换新的 lint 配置，每个仓库一个线程、各提一个 PR。旧项目改称经典项目，照常可用。升级可选，只有创建者能升，共享项目和自定义数据留存的组织首发时不能升，升级会归档原项目。新项目不与其他成员共享。</dd><dt>Who<small>谁</small></dt><dd>Anthropic。</dd><dt>When<small>什么时候</small></dt><dd>11-30 宣布公测。</dd><dt>Action<small>怎么用</small></dt><dd>设计 Agent 产品时参照这个结构：一个入口收需求，按任务分线程，界面只给“已完成”和“等你决定”两栏。</dd></dl>
+    <p class="src">原文：<a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise" lang="en">Claude projects are now in beta on Team and Enterprise plans</a>（Claude），11-30</p>
+  </article>
+  <article class="must prod" id="i-daybreak">
+    <div class="item-meta"><span class="must-no">产品 2</span><span class="chip zs">招熟</span><span class="ind">金融</span><span class="name">网络安全模型进 AWS</span></div>
+    <h3>OpenAI｜网络安全模型上架 AWS Bedrock</h3>
+    <p class="so">摩根大通拿它做渗透测试，关键行业每家可领 5 万美元额度</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>OpenAI 在 AWS re:Invent 上扩大合作：符合条件的 AWS 客户可以经 Daybreak Red 用 GPT-6 Cyber 找应用里可利用的缺陷，经 Daybreak Blue 用 GPT-6 Sol 和 GPT-6 Luna 检验防御。GPT-6.2 Cyber 即将上线 Bedrock。</dd><dt>Why<small>为什么重要</small></dt><dd>摩根大通的安全团队已在 Bedrock 上用这些模型做红队和渗透测试，目标是缩短从发现弱点到评估应对的时间，改什么仍由团队决定。银行在自己信任的云环境里用进攻型模型，这是一个可以照搬的分工。</dd><dt>How<small>怎么做的</small></dt><dd>OpenAI 出资 2,500 万美元的 AWS 额度，发给关键服务行业的合格客户，每家 5 万美元，用于 Bedrock 上的 Daybreak 模型，2027-03-31 过期。AWS Continuum 的代码漏洞扫描会和 Daybreak 打通，帮团队排修复优先级、上线前测试补丁。Bedrock 上的 OpenAI 托管 Agent 进入公开预览。局限：“不到 6 个月增长快过其他所有厂商”是 OpenAI 自述。</dd><dt>Who<small>谁</small></dt><dd>OpenAI、AWS，客户摩根大通。</dd><dt>When<small>什么时候</small></dt><dd>12-01 宣布。</dd><dt>Action<small>怎么用</small></dt><dd>金融机构的安全团队可以申请额度试一轮红队，先写清“模型找、人定修什么”的流程。</dd></dl>
+    <p class="src">原文：<a href="https://openai.com/index/openai-aws-reinvent-2026" lang="en">OpenAI and AWS expand partnership at re:Invent</a>（OpenAI），12-01</p>
+  </article>
+  </div>
+</section>
+<section aria-labelledby="s-tech">
+  <h2 id="s-tech">技术<span class="count">其余 4 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-ergo">
+    <summary><span class="c">Amazon｜开源 Ergo，主打便宜的编程 Agent</span><span class="so">1T 参数、55B 激活，百万输出 token 3 美元</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Amazon 发布开源权重模型 Ergo，面向软件工程和 Agent 工作流。总参数 1T，每个 token 激活 55B，上下文 100 万 token，最大输出 12.8 万 token。</dd><dt>Why<small>为什么重要</small></dt><dd>在 Amazon 自家留出的真实任务集 FMR-Bench（AI SWE）上，Ergo 得 65.4，高于上一代闭源的 GPT-5.5（55.3）和 Opus 4.8（40.8），低于当前的 Opus 5.5（85.3）和 GPT-6 Astra（80.8）。要本地部署又要能写代码的团队多了一个选择。</dd><dt>How<small>怎么做的</small></dt><dd>Bedrock 上每百万 token 输入 1 美元、缓存输入 0.03 美元、输出 3 美元，跑在 Trainium3 上，每秒 400 多个 token；权重可从 Hugging Face 下载，首日支持 SGLang 和 vLLM。AI SWE 每个任务平均 14.3 分钟、1.41 美元，Kimi K3.1 Pro 是 21.7 分钟、1.58 美元。公开基准 DeepSWE 上 74.2，Kimi K3.1 Pro 77.9。局限：长任务差距大，Ultra Long Horizon 20.5 对 Opus 5.5 的 60.1；多数分数是自测。</dd><dt>Who<small>谁</small></dt><dd>Amazon 前沿模型研究团队（FMR）。</dd><dt>When<small>什么时候</small></dt><dd>12-01 发布，上 Hacker News 首页（1,562 分）。</dd><dt>Action<small>怎么用</small></dt><dd>数据不能出内网的金融、医疗场景，把它列进候选，先用自己的长任务测一遍。</dd></dl>
+    <p class="src">原文：<a href="https://www.aboutamazon.com/amazon-ergo" lang="en">Introducing Amazon Ergo</a>（Amazon · Hacker News），12-01</p>
+  </details>
+  <details class="item" id="i-cellgemma">
+    <summary><span class="c">DeepMind｜开源 CellGemma 预测细胞对药物的反应</span><span class="so">单张工作站 GPU 能跑，找到的增敏药过了湿实验</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Google DeepMind 发布开源基础模型 CellGemma，预测人体细胞对候选疗法的反应，覆盖小分子药物、细胞因子、CRISPR 基因扰动和来自患者肿瘤数据的真实治疗。</dd><dt>Why<small>为什么重要</small></dt><dd>药物筛选多靠研究者凭经验挑几个上实验台。和学术伙伴合作时，CellGemma 帮研究者找到了能让耐药肿瘤细胞重新对 CAR-T 免疫疗法敏感的候选药，结果已在实验室验证。</dd><dt>How<small>怎么做的</small></dt><dd>基于 Gemma 4 E4B 架构，在 5.64 亿多个细胞状态上训练，单张工作站 GPU 就能做大规模虚拟筛选。大小是去年 27B 模型的六分之一，相比简单统计平均，多捕捉到近 50% 的真实生物信号。也能预测多个基因同时改变时的相互作用。局限：厂商博客，未见同行评审。</dd><dt>Who<small>谁</small></dt><dd>Google DeepMind（Shekoofeh Azizi、Joelle Barral）和学术伙伴。</dd><dt>When<small>什么时候</small></dt><dd>12-01 发布，上 Hacker News 首页（265 分）。</dd><dt>Action<small>怎么用</small></dt><dd>讲 AI for Science 时，拿它做“开源、本地可跑、结论过湿实验”的例子。</dd></dl>
+    <p class="src">原文：<a href="https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/" lang="en">CellGemma: Predicting cell responses to help accelerate cancer research</a>（Google DeepMind），12-01</p>
+  </details>
+  <details class="item" id="i-cache">
+    <summary><span class="c">Requesty｜5 分钟缓存吃掉编程账单的 23%</span><span class="so">空闲 4.5 分钟时发一次保活请求，净省 8% 到 9%</span><span class="item-meta"><span class="chip dj">懂劲</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>LLM 路由服务 Requesty 统计了 10-24 至 11-22 的编程 Agent 流量：Claude 账单的 23.1% 花在重建过期的提示缓存（Prompt Cache）上，GPT 是 9.3%。</dd><dt>Why<small>为什么重要</small></dt><dd>两家的缓存倍率相同（读 0.05 倍、写 1.25 倍），差别在默认有效期：Claude 5 分钟，GPT 至少 30 分钟。开发者停下来看 diff、喝咖啡的 5 到 30 分钟里，Claude 损失账单的 15.2%，GPT 只有 0.8%。一个 21 万 token 的 Opus 5.5 会话停 8 分钟，下一轮就从 0.04 美元的缓存读取变成 1.05 美元的缓存写入。</dd><dt>How<small>怎么做的</small></dt><dd>测了五种办法。最好的是自适应保活：空闲 4.5 分钟时，把上一次请求原样再发一次，只把 max_tokens 设为 0，净省 8% 到 9%。从第一轮就全用 1 小时缓存，87% 到 89% 的会话反而更贵；会话中途从 5 分钟切到 1 小时，会把整段提示按 2 倍重写。也可以把工具定义和系统提示放 1 小时缓存、消息放 5 分钟，1 小时的标记要放在前面。局限：Requesty 卖路由服务，数据来自它自己的客户。</dd><dt>Who<small>谁</small></dt><dd>Daniel Van den Berghe，Requesty。</dd><dt>When<small>什么时候</small></dt><dd>12-01 发布，上 Hacker News 首页（418 分）。</dd><dt>Action<small>怎么用</small></dt><dd>自建 Agent 用 Claude 的，先统计一次缓存写入占比，超过一成就试保活请求。</dd></dl>
+    <p class="src">原文：<a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" lang="en">Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</a>（Requesty · Hacker News），12-01</p>
+  </details>
+  <details class="item" id="i-medgpt">
+    <summary><span class="c">MedGPT｜法国医生的真实提问，92% 答案可接受</span><span class="so">答题质量逼近上限，评测要换别的指标</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>一项 medRxiv 预印本评估了法国的检索增强医疗 Agent MedGPT：从 2026 年 1 月到 5 月医生在平台上的真实提问里随机抽了 150 条，答案依据 200 多份参考资料，包括法国国家指南和学会指南。</dd><dt>Why<small>为什么重要</small></dt><dd>以往的评估多用英文题或编好的病例。这里三位资深医生各自评了实用性、完整性、错误和幻觉，裁决后 143 个答案里 132 个临床可接受（92.3%，95% CI 86.8 至 95.7），没有确认的重大错误。作者的结论是：表现接近上限后，只看答案质量的评测越来越分不出好坏。</dd><dt>How<small>怎么做的</small></dt><dd>最终分析 144 对问答、432 次评分，56% 的评分涉及治疗、34% 涉及诊断。一个答案有重大幻觉，另一个因建议的先后顺序可能有危险。问题越复杂，“有用且完整”的比例从 77% 降到 54%，可接受的比例基本不变。局限：未经同行评审，作者与产品的关系没有核对。</dd><dt>Who<small>谁</small></dt><dd>MedGPT 的评估团队，三位资深医生评分。</dd><dt>When<small>什么时候</small></dt><dd>medRxiv 11-30。</dd><dt>Action<small>怎么用</small></dt><dd>评医疗助手时，按问题难度分层统计，并把错误按后果分级，不只报一个总的可接受率。</dd></dl>
+    <p class="src">原文：<a href="https://www.medrxiv.org/content/10.64898/2026.11.30.26369044v1" lang="en">Real questions, real answers: expert evaluation of a retrieval-augmented medical AI agent</a>（medRxiv），11-30</p>
+  </details>
+  </div>
+</section>
+<section aria-labelledby="s-prod">
+  <h2 id="s-prod">产品<span class="count">其余 2 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-coding-solved">
+    <summary><span class="c">Simon Willison｜编程已解决，工程师的活成了管理</span><span class="so">消失的是敲代码，判断做什么、怎么取舍还在人</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Simon Willison 第二次上 Lenny's Podcast，谈编程 Agent 普及一年来软件工程的变化。</dd><dt>Why<small>为什么重要</small></dt><dd>他的判断：弄清能做什么、值得做什么、怎么取舍，保证性能和安全，这些仍是工程师的责任，正在消失的只是坐下来敲代码。他认为不懂技术的人很难做出给别人用的好软件，工程功底是他用得快的原因。</dd><dt>How<small>怎么做的</small></dt><dd>节目里的话题包括“默认的护城河没了”“工作现在是管理”“提示注入是还没发生的挑战者号事故”。他核对了去年的预测：“一半工程师 95% 的代码由 AI 写”，在他能观察到的工程师里已经实现；“中年工程师最难”，他现在不确定，可能是新人更难。局限：个人观察，没有数据。</dd><dt>Who<small>谁</small></dt><dd>Simon Willison、Lenny Rachitsky。</dd><dt>When<small>什么时候</small></dt><dd>11-16 录制，11-29 发布。</dd><dt>Action<small>怎么用</small></dt><dd>书里写工程师角色的变化时，引他的原话，注明是个人观察。</dd></dl>
+    <p class="src">原文：<a href="https://simonwillison.net/2026/Nov/29/lennys-podcast/" lang="en">Lenny’s Podcast: Coding is solved—now what do we do?</a>（Simon Willison），11-29</p>
+  </details>
+  <details class="item" id="i-kernel">
+    <summary><span class="c">Kernel｜给 Agent 的云浏览器融资 6000 万美元</span><span class="so">接 Stripe、Visa 等，让 Agent 带着身份登录和付款</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Kernel 完成 6,000 万美元 B 轮，Lightspeed 领投，累计融资 8,200 万美元，估值 6 亿美元。它做给 Agent 用的云端浏览器。</dd><dt>Why<small>为什么重要</small></dt><dd>Agent 要替人办事，得能稳定打开网站、带着身份和授权登录、替用户付款。Kernel 把这三件事做成基础设施，和 Stripe、Adyen、Visa、Shopify 合作，让 Agent 能完成购买。</dd><dt>How<small>怎么做的</small></dt><dd>浏览器能跨任务保持登录，兼容主流 Agent 框架和电脑操作（Computer Use）模型。2025 年上线以来为 4,000 多家客户创建了 2 亿个浏览器。局限：数字出自新闻稿，经 PYMNTS 转述，新闻稿原文没读。</dd><dt>Who<small>谁</small></dt><dd>Kernel，联合创始人兼 CEO Catherine Jue。</dd><dt>When<small>什么时候</small></dt><dd>12-01 宣布。</dd><dt>Action<small>怎么用</small></dt><dd>评估 Agent 支付方案时，把“身份和授权怎么传到浏览器里”单列一项来问。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/kernel-raises-60-million-to-help-ai-agents-make-payments/" lang="en">Kernel Raises $60 Million to Help AI Agents Make Payments</a>（PYMNTS），12-01</p>
+  </details>
+  </div>
+</section>
+<section aria-labelledby="s-act">
+  <h2 id="s-act">本期行动</h2>
+  <ol class="acts">
+    <li><a href="#i-lattice">格密码攻击</a>列一张系统里用到的加密算法清单，标出哪些能在不停机的情况下替换。</li>
+    <li><a href="#i-edk2">固件漏洞</a>隔离装机网络，关掉不需要的网络启动，向服务器厂商要 CVE-2026-97631 的更新时间。</li>
+    <li><a href="#i-daybreak">网络安全模型</a>安全团队申请 Bedrock 额度试一轮红队，先定好“模型找、人定修什么”。</li>
+    <li><a href="#i-projects">协调对话</a>设计 Agent 产品时，界面只留“已完成”和“等你决定”两栏。</li>
+    <li><a href="#i-cache">提示缓存</a>统计 Claude 账单里缓存写入的占比，超过一成就试保活请求。</li>
+    <li><a href="#i-ergo">Ergo</a>需要本地部署的场景，用自己的长任务测一遍再决定。</li>
+    <li><a href="#i-medgpt">医疗助手评测</a>评测报告按问题难度分层，错误按后果分级。</li>
+  </ol>
+</section>
+<section aria-labelledby="s-appx">
+  <h2 id="s-appx">附录</h2>
+  <details><summary>本期条目总表（10 条）</summary><div class="tbl"><table>
+    <thead><tr><th>日期</th><th>行业</th><th>轨道</th><th>阶段</th><th>条目</th><th>标签</th><th>总分</th><th>来源</th><th>去向</th></tr></thead>
+    <tbody>
+      <tr><td class="num">11-30</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-projects">一个对话管多条线程</a></td><td>多智能体、产品化、人机协作</td><td class="num">80</td><td>Claude</td><td>建议入书</td></tr>
+      <tr><td class="num">12-01</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-daybreak">网络安全模型进 AWS</a></td><td>安全、产品化、人机协作</td><td class="num">70</td><td>OpenAI</td><td>建议试用</td></tr>
+      <tr><td class="num">11-29</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-coding-solved">编程已解决之后</a></td><td>AI 编程、人机协作、产业</td><td class="num">64</td><td>Simon Willison</td><td>待定</td></tr>
+      <tr><td class="num">12-01</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-kernel">Agent 云浏览器融资</a></td><td>支付、Agent、产业</td><td class="num">60</td><td>PYMNTS</td><td>待定</td></tr>
+      <tr><td class="num">11-30</td><td>金融</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-lattice">格密码的量子攻击</a></td><td>安全、形式化验证、AI for Science</td><td class="num">81</td><td>CIRG、英格兰银行、Aragon、PYMNTS</td><td>建议入书</td></tr>
+      <tr><td class="num">11-30</td><td>通用</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-edk2">18 年的固件漏洞</a></td><td>安全、AI 编程</td><td class="num">77</td><td>Anthropic</td><td>建议入书</td></tr>
+      <tr><td class="num">12-01</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-ergo">Amazon Ergo 开源模型</a></td><td>模型发布、AI 编程、成本</td><td class="num">62</td><td>Amazon、Hacker News</td><td>建议试用</td></tr>
+      <tr><td class="num">12-01</td><td>医疗</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-cellgemma">CellGemma 细胞反应模型</a></td><td>AI for Science、模型发布</td><td class="num">60</td><td>Google DeepMind</td><td>待定</td></tr>
+      <tr><td class="num">12-01</td><td>通用</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-cache">提示缓存的空闲成本</a></td><td>成本、Agent</td><td class="num">58</td><td>Requesty、Hacker News</td><td>建议试用</td></tr>
+      <tr><td class="num">11-30</td><td>医疗</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-medgpt">医疗 Agent 的真实提问评估</a></td><td>评测、RAG</td><td class="num">56</td><td>medRxiv</td><td>待定</td></tr>
+    </tbody>
+  </table></div></details>
+</section>
+
+</div>
+<script>
+(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true}
+window.addEventListener('hashchange',o);o()})();
+</script>
