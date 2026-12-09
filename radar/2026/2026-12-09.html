@@ -1,0 +1,186 @@
+<title>Nook 雷达 2026-12-09</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版式：一列简报，宽 880px。每个条目是标题、副标题（意义）加六栏：What、Why、How、Who、When、Action。 */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1b2321; --muted:#5d6966; --line:#dde2df; --wash:#eef1ef;
+  --accent:#1f5f58; --prod:#8a4b9c;
+  --zs:#2f7d5b; --zs-bg:#e3f1ea; --dj:#3d55a3; --dj-bg:#e6eaf7; --sm:#a1701c; --sm-bg:#f6ecd8;
+  --f-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --prod:#d3a0e3; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.35}
+h1{font-size:34px;font-weight:900;margin:8px 0 16px}
+h2{font-size:22px;font-weight:900;margin-bottom:16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .count{font:400 13px var(--f-body);color:var(--muted)}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1.5 var(--f-data);letter-spacing:.06em;color:var(--muted)}
+.thesis{margin:0;font-family:var(--f-display);font-size:18px;font-weight:600;line-height:1.75;padding-left:16px;border-left:4px solid var(--accent)}
+.chip{display:inline-flex;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap}
+.zs{color:var(--zs);background:var(--zs-bg)}.dj{color:var(--dj);background:var(--dj-bg)}.sm{color:var(--sm);background:var(--sm-bg)}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted)}
+.new{font-size:11px;color:var(--accent)}
+.ind{font-size:12px;color:var(--accent);background:var(--wash);border-radius:4px;padding:0 6px}
+.must-no{font:700 13px var(--f-data);color:var(--accent)}
+.musts{display:grid;gap:16px}
+.must{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:18px 22px;display:grid;gap:10px;scroll-margin-top:72px}
+.must.prod{border-top-color:var(--prod)}.must.prod .must-no{color:var(--prod)}
+.must h3{font-size:20px;font-weight:900}
+.w6{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:8px 14px}
+.w6 dt{font:700 13px/1.6 var(--f-data);color:var(--accent);padding-top:2px}
+.must.prod .w6 dt{color:var(--prod)}
+.w6 dt small{display:block;font:400 12px var(--f-body);color:var(--muted)}
+.w6 dd{margin:0;font-size:14.5px}
+.src{margin:0;font-size:13px;color:var(--muted);padding-top:8px;border-top:1px dashed var(--line)}
+.items{display:grid;gap:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;scroll-margin-top:72px}
+.item summary{cursor:pointer;list-style:none;padding:12px 18px;display:grid;gap:4px}
+.item summary::-webkit-details-marker{display:none}
+.item summary .c{font-weight:700;font-size:15.5px}
+.item summary .c::before{content:"▸";color:var(--muted);margin-right:8px;display:inline-block;transition:transform .15s}
+.item[open] summary .c::before{transform:rotate(90deg)}
+.item summary .item-meta{padding-left:20px}
+.so{margin:0;color:var(--muted);font-size:15px}
+.must .so{margin-top:-6px}
+.item summary .so{padding-left:20px;font-size:14px}
+.item[open] summary{border-bottom:1px solid var(--line)}
+.item .w6,.item .src{margin:12px 18px}
+.item .src{margin-top:0}
+.acts{margin:0;padding-left:22px;display:grid;gap:8px}
+.acts li{font-size:14.5px}.acts a{font-weight:700;margin-right:8px;text-decoration:none}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--muted);background:var(--wash);padding:8px 10px;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.num{font-family:var(--f-data)}
+details>summary{cursor:pointer}
+@media (max-width:640px){h1{font-size:26px}.w6{grid-template-columns:1fr;gap:0}.w6 dd{margin-bottom:8px}}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">2026-12-09 周三 · 12-05 至 12-09 · 10 条</div>
+  <h1>Agent 已用掉近八成 token，身份授权标准跟上来了</h1>
+  <p class="thesis">OpenRouter 上 Agent 已占 79% 的 token，Anthropic 联合 Okta、OpenAI 等提出 IETF 草案 WAG，让每个 Agent 凭自己的短期凭证访问系统。同一天 Anthropic 禁止用 Claude 研究破解通行密码，密码学家担心公开研究被一并挡住。</p>
+</header>
+<section aria-labelledby="s-must">
+  <h2 id="s-must">本期必看</h2>
+  <div class="musts">
+  <article class="must" id="i-crypto">
+    <div class="item-meta"><span class="must-no">技术 1</span><span class="chip dj">懂劲</span><span class="name">禁止破解密码研究</span></div>
+    <h3>Anthropic｜禁止用 Claude 研究破解密码</h3>
+    <p class="so">只影响极少数会话，学界担心公开研究被误伤</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 修改使用政策：禁止用 Claude 开发新的或改进的方法来破解广泛部署的密码，或求解这些密码所依赖的数学难题。配套的安全拦截（Safeguards）已在 Opus 5.5、Fable 5.2 和 Mythos 5.2 上生效。</dd><dt>Why<small>为什么重要</small></dt><dd>12-02 政府和科技公司催促后量子迁移之后，这是第一次把限制写进使用政策，对所有客户生效，加入网络安全验证计划（Cyber Verification Program）的客户也不例外。密歇根大学密码学家 Paul Grubbs 撰文反对，认为限制会拖慢迁移工作本身，长期会让美国的公开密码学研究萎缩。Microsoft 同一天提议把破解加密等危险能力留给政府机构。</dd><dt>How<small>怎么做的</small></dt><dd>拦截范围是攻击现行标准算法、攻击后量子替代算法、设计安全通信协议的研究，预计影响 Opus 不到 0.006% 的会话。给应用加密、修过时的加密套件和弱随机种子、找密码代码里的漏洞不受影响。Anthropic 承认数论、计算复杂性等相邻研究可能被误拦，被拦的请求将单列为“cryptanalysis”类。</dd><dt>Who<small>谁</small></dt><dd>Anthropic；反对方 Paul Grubbs（密歇根大学）；Microsoft 总裁 Brad Smith。</dd><dt>When<small>什么时候</small></dt><dd>12-08 生效，Grubbs 一文同日上 Hacker News 首页（388 分）。</dd><dt>Action<small>怎么用</small></dt><dd>金融机构做后量子迁移时，先用常规任务试一遍 Claude，看会不会误拦，误拦就在 Claude Code 里用 /feedback 上报。</dd></dl>
+    <p class="src">原文：<a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" lang="en">Updates to our Usage Policy and cyber safeguards for cryptanalysis</a>（Claude），12-08；<a href="https://web.eecs.umich.edu/~paulgrub/essay.html" lang="en">Un cri de cœur chiffré</a>（Paul Grubbs · Hacker News），12-08；<a href="https://www.pymnts.com/news/artificial-intelligence/2026/microsoft-calls-for-mandatory-ai-safety-controls/" lang="en">Microsoft Calls for Mandatory AI Safety Controls</a>（PYMNTS），12-08</p>
+  </article>
+  <article class="must" id="i-wag">
+    <div class="item-meta"><span class="must-no">技术 2</span><span class="chip zs">招熟</span><span class="name">Agent 授权标准 WAG</span></div>
+    <h3>Anthropic｜Agent 授权标准 WAG</h3>
+    <p class="so">每个 Agent 一张短期凭证，不再共用 API 密钥</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>工作负载授权许可（Workload Authorization Grant，WAG）是建在 OAuth 上的开放标准，让 Agent 用可追溯的身份和限定的权限访问工具和系统。它已作为 IETF 草案提交，作者来自 Anthropic、Defakto、Okta、OpenAI 和 Ping Identity。</dd><dt>Why<small>为什么重要</small></dt><dd>现在的授权默认背后是一个人。Agent 替团队干活时常用共享 API 密钥或服务账号，系统分不清是哪个 Agent 在调用，权限往往给多了，停掉一个就得给所有 Agent 换密钥。WAG 让每次请求都对应到具体的 Agent。</dd><dt>How<small>怎么做的</small></dt><dd>Agent 平台给每个 Agent 签发短期凭证，Agent 拿它去系统的授权服务器，服务器确认来自可信平台后换发访问令牌。身份提供方可以居中，MCP 服务器只需信任公司自己的身份提供方。Datadog、PostHog 的 MCP 服务器已支持，Okta 在做。CVS Health 用它把 Managed Agents 上的 Agent 接进内部 MCP 服务器，各团队建 Agent 不用再找管理员逐个配置。</dd><dt>Who<small>谁</small></dt><dd>Anthropic 牵头，Defakto、Okta、OpenAI、Ping Identity 参与起草；客户 CVS Health、Datadog。</dd><dt>When<small>什么时候</small></dt><dd>草案 11-02 提交，12-08 在 Claude Tag 公测、在 Claude Managed Agents 内测。</dd><dt>Action<small>怎么用</small></dt><dd>写 Agent 权限设计时，把“一个 Agent 一个身份、短期凭证、按 Agent 吊销”列为默认要求，替掉共享密钥。</dd></dl>
+    <p class="src">原文：<a href="https://claude.com/resources/articles/workload-authorization-grant" lang="en">Workload Authorization Grant: an open standard for secure agent access</a>（Claude），12-08；<a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/" lang="en">draft-carleton-workload-authz-grant</a>（IETF），11-02</p>
+  </article>
+  <article class="must prod" id="i-rct">
+    <div class="item-meta"><span class="must-no">产品 1</span><span class="chip zs">招熟</span><span class="name">学者试用编程 Agent</span></div>
+    <h3>Anthropic｜400 名学者试用 Claude Code</h3>
+    <p class="so">用的人翻倍，六个月内论文没有变多</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Anthropic 和 MIT 的研究者做了一项预注册的随机对照试验：从 960 名还没用过编程 Agent 的量化社会科学家里随机挑 400 人，免费给两个月 Claude Max，另 560 人做对照，跟踪六个月。</dd><dt>Why<small>为什么重要</small></dt><dd>这是少有的用随机分组衡量 AI 工具对科研产出影响的研究，结论有好有坏。试用组更多用 AI 清洗数据（34% 对 25%）、做分析（42% 对 35%）和稳健性检验（39% 对 28%），新开的实证项目多 14%。但六个月后投出或挂出的论文没有变多，自动评分的质量也和对照组持平。</dd><dt>How<small>怎么做的</small></dt><dd>未参与试验的人里，经常用编程 Agent 的比例从 3 月的 20% 升到 10 月的 40%。试用组在免费期结束后有 31% 自己付费订阅，对照组是 14%。参与者说卡住他们的是数据来源和写作，不是写代码。差距一直存在：经济学家、名校、男性名字的研究者采用得更早，免费试用没抹平。</dd><dt>Who<small>谁</small></dt><dd>Nathan Wilmers、Thomas Lyttelton（MIT），Maxim Massenkoff（Anthropic）。</dd><dt>When<small>什么时候</small></dt><dd>3 月开始，12-07 发布结果。</dd><dt>Action<small>怎么用</small></dt><dd>评估 AI 工具时，区分“用得多”和“产出多”两个指标，先找出真正的瓶颈环节，再决定把工具用在哪里。</dd></dl>
+    <p class="src">原文：<a href="https://www.anthropic.com/research/social-science-rct" lang="en">Can coding agents accelerate social science?</a>（Anthropic），12-07</p>
+  </article>
+  <article class="must prod" id="i-openrouter">
+    <div class="item-meta"><span class="must-no">产品 2</span><span class="chip zs">招熟</span><span class="name">Agent 用掉近八成 token</span></div>
+    <h3>OpenRouter｜一年 3.1 千万亿 token 的用量报告</h3>
+    <p class="so">开源模型拿走大部分用量，钱仍多半付给闭源</p>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>模型聚合平台 OpenRouter 发布 2026 年度报告，覆盖 2025-12 至 2026-11 的 3.13 千万亿（quadrillion）token、2,090 亿次请求，总量是上一年的 25 倍。</dd><dt>Why<small>为什么重要</small></dt><dd>11 月 Agent 类 API 密钥用掉 79% 的 token、54% 的花费，请求次数只占 21%。开源权重模型处理了 78% 的 token，闭源模型仍拿走近四分之三的花费。11 月 84% 的 token 用在上线不到三个月的模型上，换模型的速度决定了产品不能绑死一家。</dd><dt>How<small>怎么做的</small></dt><dd>平台按工具调用率、请求间隔等 7 个信号给每个密钥打分，区分 Agent 和人。10 月 Agent 平均每次请求 86,200 token，是人的 24 倍，每次对话 112 轮。Agent 输入 token 的缓存命中率从 55% 升到 91%，未缓存输入的单价约是缓存的 8 倍。局限：只是一个平台的数据，不代表全市场。</dd><dt>Who<small>谁</small></dt><dd>OpenRouter。</dd><dt>When<small>什么时候</small></dt><dd>12-08 发布，上 Hacker News 首页（504 分）。</dd><dt>Action<small>怎么用</small></dt><dd>做 Agent 产品的成本模型，按“输入占 99%、缓存命中率”来算，并留出随时换模型的接口。</dd></dl>
+    <p class="src">原文：<a href="https://openrouter.ai/state-of-ai/2026" lang="en">State of AI, 2026</a>（OpenRouter · Hacker News），12-08</p>
+  </article>
+  </div>
+</section>
+<section aria-labelledby="s-tech">
+  <h2 id="s-tech">技术<span class="count">其余 3 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-nemesiis">
+    <summary><span class="c">OpenAI｜用 Codex 查清漏洞波及哪些产品</span><span class="so">同一 .NET 漏洞，Exchange 免登录可利用，SharePoint 要账号</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Searchlight Cyber 的研究员用 Codex 和 Daybreak 模型找到 Windows 上 .NET 的严重漏洞 NemesIIS，是 Exchange Server 和 SharePoint Server 共用代码里的一串逻辑缺陷。OpenAI 随后用 Codex 帮着查清影响范围。</dd><dt>Why<small>为什么重要</small></dt><dd>漏洞发现提速后，难点转到收报告的一方：同一个缺陷在不同产品里危害不同。OpenAI 实测，Exchange 上攻击者不登录就能远程执行代码，SharePoint 上要有编辑权限的账号，这决定了先补哪批服务器。</dd><dt>How<small>怎么做的</small></dt><dd>用 Codex 分析两个产品的二进制文件，在自有的隔离环境里复核，再设计并测试补丁出来前的临时防护。和 Searchlight Cyber 一起报给 Microsoft，并通知了 CISA。Microsoft 的补丁说明显示，受影响范围不止这两个产品。局限：OpenAI 自述的案例。</dd><dt>Who<small>谁</small></dt><dd>OpenAI、Searchlight Cyber（Adam Kues）、Microsoft。</dd><dt>When<small>什么时候</small></dt><dd>12-08 发布。</dd><dt>Action<small>怎么用</small></dt><dd>用 Windows 服务器的团队，按 Microsoft 的公告排查所有装了受影响 .NET Framework 版本的机器，不只看 Exchange 和 SharePoint。</dd></dl>
+    <p class="src">原文：<a href="https://openai.com/index/vulnerability-response-with-ai" lang="en">Scaling a coordinated response to critical vulnerabilities</a>（OpenAI），12-08</p>
+  </details>
+  <details class="item" id="i-medgemma">
+    <summary><span class="c">独立审计｜MedGemma 2 的医学提升经得起查</span><span class="so">4B 版比底座高 8.3 分，26B 版没有优势</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">医疗</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>两位土耳其研究者预先写好假设，拿 Google 的医学后训练模型 MedGemma 2 和它的底座 Gemma 4 对比，在六个选择题基准上测，并检查训练数据是否污染（Contamination）。</dd><dt>Why<small>为什么重要</small></dt><dd>4B 版 MedQA 的提升复现了（84.0% 对 75.6%），在模型卡写明用作训练数据的题库上并没有更大，探针也没发现逐题背答案。但结论依赖测法：贪心解码会让思考模式崩到 14.0%，限 4,096 token 时 MedXpertQA 的优势反转，26B 版在三个基准上都不比底座强。</dd><dt>How<small>怎么做的</small></dt><dd>把正确选项换成“以上都不对”后，MedGemma 2 的优势扩大到 19.7 分，说明它不是记住了答案。作者故意用一半 MedQA 测试集污染 Gemma 4 做阳性对照，发现常用探针只能查出见过题干，查不出背过答案，换选项的扰动能查出来。局限：预印本。</dd><dt>Who<small>谁</small></dt><dd>Seda Bayat Toksöz、Gültekin Işık。</dd><dt>When<small>什么时候</small></dt><dd>arXiv 12-07。</dd><dt>Action<small>怎么用</small></dt><dd>评医学微调模型时，跟它自己的底座比，写全解码参数和 token 上限，并加一组“换掉正确选项”的扰动题。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.12130" lang="en">How robust are MedGemma 2’s medical gains?</a>（arXiv），12-07</p>
+  </details>
+  <details class="item" id="i-calls">
+    <summary><span class="c">论文｜金融问答多调几次模型不划算</span><span class="so">投票和讨论多半只是打破平局，准确率几乎不动</span><span class="item-meta"><span class="chip dj">懂劲</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>一篇 arXiv 论文把 API 费用和修错成本都折成美元，比较三次投票、两轮多 Agent 讨论、先便宜后昂贵的级联三种做法，数据是 FinQA 的 1,047 题和 TAT-QA 的 695 题，用了 5 个模型。</dd><dt>Why<small>为什么重要</small></dt><dd>多调几次模型常被当成提准确率的默认手段。实测投票比第一次作答只差约 1 个百分点，讨论最多纠正 1.6% 的错误多数。答错的题里，63.5% 到 100% 会出现同一个错误答案占多数，多投几次也救不回来。</dd><dt>How<small>怎么做的</small></dt><dd>按每个错误 0.56 美元算，一个百分点的准确率约等于每种级联方案省下的 API 费用的 5 倍。三种把成本压到基线 30% 以内的级联，在 FinQA 上都没通过“不劣于基线 3 个点”的检验。局限：预印本，题型限于金融数值问答。</dd><dt>Who<small>谁</small></dt><dd>Haoxuan Zhu、Guofeng He、Ruolin Peng 等。</dd><dt>When<small>什么时候</small></dt><dd>arXiv 12-08。</dd><dt>Action<small>怎么用</small></dt><dd>上投票或多 Agent 讨论之前，先估一个错误值多少钱，再算多花的调用费能不能换回来。</dd></dl>
+    <p class="src">原文：<a href="https://arxiv.org/abs/2612.13402" lang="en">What Do Extra LLM Calls Buy?</a>（arXiv），12-08</p>
+  </details>
+  </div>
+</section>
+<section aria-labelledby="s-prod">
+  <h2 id="s-prod">产品<span class="count">其余 3 条，按重要程度排序，点开看详情</span></h2>
+  <div class="items">
+  <details class="item" id="i-quickbooks">
+    <summary><span class="c">Intuit｜QuickBooks 让 Claude 改总账</span><span class="so">每笔改动先由人批准，8.5 万家企业已在用</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Intuit 和 Anthropic 推出 QuickBooks in Claude 插件和面向会计师的 Intuit Accountant Suite 插件（测试版），Claude 能读写企业的总账（General Ledger）。Intuit 说这是它第一次让客户经 AI 伙伴直接改总账。</dd><dt>Why<small>为什么重要</small></dt><dd>它是记账 Agent 的完整样板：分类交易、对账、管理账单、催收逾期发票，改动在保存前都要人批准。每笔改动有可追溯的 ID，对应到提出它的那段对话，账本数据仍留在 QuickBooks。</dd><dt>How<small>怎么做的</small></dt><dd>用户可以让 Claude 记住“某供应商总归某类”这样的规则，每条规则也要先批准。按 Intuit 的数字，8.5 万多家企业自发用过，80% 回头再用，完成了 12 万多次对账；从 Claude 开始用 QuickBooks 的新客户，62% 第一周就连上了银行账户。局限：数字是厂商自报。</dd><dt>Who<small>谁</small></dt><dd>Intuit、Anthropic。</dd><dt>When<small>什么时候</small></dt><dd>12-08 发布，会计师插件只在美国。</dd><dt>Action<small>怎么用</small></dt><dd>设计金融 Agent 的写操作时照搬三件事：改前人批、规则先批再用、每笔改动连回对话。</dd></dl>
+    <p class="src">原文：<a href="https://claude.com/resources/articles/intuit-quickbooks-in-claude" lang="en">Bringing QuickBooks Financial Platform into Claude</a>（Claude），12-08</p>
+  </details>
+  <details class="item" id="i-glia">
+    <summary><span class="c">Glia｜银行身份验证做成可复用的步骤</span><span class="so">为信用卡服务定的验证流程，直接用到挂失换卡</span><span class="item-meta"><span class="chip zs">招熟</span><span class="ind">金融</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>银行 AI 平台 Glia 推出 Authenticated Workflows：银行和信用社把身份验证要求定义一次，就能在多个 Agent 工作流里复用。</dd><dt>Why<small>为什么重要</small></dt><dd>银行每加一个 AI 场景都要重做一遍验证逻辑，审批也要重走。复用已批准的流程能让 Agent 接手更多敏感请求而不降低安全标准。</dd><dt>How<small>怎么做的</small></dt><dd>为信用卡服务批准的验证流程，可以直接用到出行报备、补发卡这类工作流。每家机构可以配置必需的验证步骤、重试次数、失败后的退路，以及什么情况下能沿用已完成的验证。Glia 称平台用于 700 家机构。局限：只有新闻稿，没有使用数据。</dd><dt>Who<small>谁</small></dt><dd>Glia（CEO Dan Michaeli）。</dd><dt>When<small>什么时候</small></dt><dd>12-07 发布。</dd><dt>Action<small>怎么用</small></dt><dd>设计银行 Agent 时，把身份验证做成独立模块，按场景声明需要哪一级验证，不在每个流程里重写。</dd></dl>
+    <p class="src">原文：<a href="https://www.pymnts.com/news/artificial-intelligence/2026/glia-says-reusable-authentication-will-speed-banking-ai-adoption/" lang="en">Glia Says Reusable Authentication Will Speed Banking AI Adoption</a>（PYMNTS），12-07</p>
+  </details>
+  <details class="item" id="i-smells">
+    <summary><span class="c">Simon Willison｜AI 设计的界面有哪些通病</span><span class="so">把清单交给 Agent 自查，能找出没改掉的痕迹</span><span class="item-meta"><span class="chip zs">招熟</span></span></summary>
+    <dl class="w6"><dt>What<small>是什么</small></dt><dd>Taylor Finley 整理了一份 LLM 生成界面的常见痕迹清单，Simon Willison 推荐并亲自试用。</dd><dt>Why<small>为什么重要</small></dt><dd>用 Claude 做界面越多，界面上的“AI 腔”越明显，和文字里的套话一样会降低信任。清单给了可检查的具体条目。</dd><dt>How<small>怎么做的</small></dt><dd>典型的几条：页面和小节顶上全大写的等宽小标题；无关的说明文字，如给任何上传框都加“文件只在浏览器本地处理”；顶部带彩色弧边的卡片、卡片套卡片；每屏都像创业公司落地页的营销腔。清单就是写给 Agent 的，粘进去让它做一遍审查，Simon 在自己的项目上试过，查出了一处遗漏。</dd><dt>Who<small>谁</small></dt><dd>Taylor Finley；Simon Willison 转介。</dd><dt>When<small>什么时候</small></dt><dd>12-07。</dd><dt>Action<small>怎么用</small></dt><dd>Nook 站点和雷达页面改版后，用这份清单让 Agent 审一遍。</dd></dl>
+    <p class="src">原文：<a href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/" lang="en">LLM UI Smells &amp; How to Avoid Them</a>（Simon Willison），12-07</p>
+  </details>
+  </div>
+</section>
+<section aria-labelledby="s-act">
+  <h2 id="s-act">本期行动</h2>
+  <ol class="acts">
+    <li><a href="#i-wag">WAG</a>Agent 权限设计里写明一个 Agent 一个身份、短期凭证、单独吊销，停用共享密钥。</li>
+    <li><a href="#i-crypto">密码研究限制</a>后量子迁移相关的常规任务先在 Claude 上试一遍，误拦就上报。</li>
+    <li><a href="#i-quickbooks">QuickBooks</a>金融 Agent 的写操作照搬改前人批、规则先批、改动连回对话。</li>
+    <li><a href="#i-rct">学者试用</a>评估 AI 工具时把“用得多”和“产出多”分开统计，先找真正卡住的环节。</li>
+    <li><a href="#i-openrouter">用量报告</a>Agent 成本按输入 token 和缓存命中率建模，接口留好换模型的余地。</li>
+    <li><a href="#i-calls">多次调用</a>上投票或多 Agent 讨论前，先估一个错误值多少钱。</li>
+    <li><a href="#i-medgemma">MedGemma 审计</a>评医学微调模型时跟底座比，写全解码参数，加换选项的扰动题。</li>
+  </ol>
+</section>
+<section aria-labelledby="s-appx">
+  <h2 id="s-appx">附录</h2>
+  <details><summary>本期条目总表（10 条）</summary><div class="tbl"><table>
+    <thead><tr><th>日期</th><th>行业</th><th>轨道</th><th>阶段</th><th>条目</th><th>标签</th><th>总分</th><th>来源</th><th>去向</th></tr></thead>
+    <tbody>
+      <tr><td class="num">12-07</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-rct">学者试用编程 Agent</a></td><td>用户研究、AI 编程、人机协作</td><td class="num">84</td><td>Anthropic</td><td>建议入书</td></tr>
+      <tr><td class="num">12-08</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-openrouter">Agent 用掉近八成 token</a></td><td>Agent、成本、产业</td><td class="num">79</td><td>OpenRouter、Hacker News</td><td>建议入书</td></tr>
+      <tr><td class="num">12-08</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-quickbooks">Claude 改总账</a></td><td>产品化、人机协作、权限</td><td class="num">72</td><td>Claude</td><td>建议试用</td></tr>
+      <tr><td class="num">12-07</td><td>金融</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-glia">可复用的身份验证</a></td><td>权限、Agent、产品化</td><td class="num">62</td><td>PYMNTS</td><td>待定</td></tr>
+      <tr><td class="num">12-07</td><td>通用</td><td>产品</td><td><span class="chip zs">招熟</span></td><td><a href="#i-smells">AI 界面的通病</a></td><td>产品化、AI 编程</td><td class="num">62</td><td>Simon Willison</td><td>建议试用</td></tr>
+      <tr><td class="num">12-08</td><td>通用</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-crypto">禁止破解密码研究</a></td><td>安全、监管、安全对齐</td><td class="num">84</td><td>Claude、Paul Grubbs、PYMNTS</td><td>建议入书</td></tr>
+      <tr><td class="num">12-08</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-wag">Agent 授权标准 WAG</a></td><td>标准、权限、MCP、Agent</td><td class="num">78</td><td>Claude、IETF</td><td>建议入书</td></tr>
+      <tr><td class="num">12-08</td><td>通用</td><td>技术</td><td><span class="chip zs">招熟</span></td><td><a href="#i-nemesiis">Codex 查漏洞波及面</a></td><td>安全、AI 编程</td><td class="num">65</td><td>OpenAI</td><td>待定</td></tr>
+      <tr><td class="num">12-07</td><td>医疗</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-medgemma">MedGemma 2 独立审计</a></td><td>评测、后训练</td><td class="num">63</td><td>arXiv</td><td>建议入书</td></tr>
+      <tr><td class="num">12-08</td><td>金融</td><td>技术</td><td><span class="chip dj">懂劲</span></td><td><a href="#i-calls">多调几次模型的账</a></td><td>成本、评测、多智能体</td><td class="num">57</td><td>arXiv</td><td>建议试用</td></tr>
+    </tbody>
+  </table></div></details>
+</section>
+
+</div>
+<script>
+(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true}
+window.addEventListener('hashchange',o);o()})();
+</script>
