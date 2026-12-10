@@ -1,0 +1,279 @@
+<title>Nook 维护 2026-11-29</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版式：一列简报，宽 880px；先给结论和“必看”，再由宏观到微观展开。三阶段用固定的三种颜色贯穿全页。 */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --ink:#1b2321; --muted:#5d6966; --line:#dde2df; --wash:#eef1ef;
+  --accent:#1f5f58;
+  --zs:#2f7d5b; --zs-bg:#e3f1ea;      /* 招熟 */
+  --dj:#3d55a3; --dj-bg:#e6eaf7;      /* 懂劲 */
+  --sm:#a1701c; --sm-bg:#f6ecd8;      /* 神明 */
+  --warn:#b4462f; --ok:#2f7d5b;
+  --f-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a;
+  --warn:#ef8a73; --ok:#6cc59a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a201e; --ink:#e3e9e6; --muted:#9aa6a2; --line:#2c3532; --wash:#202825;
+  --accent:#6fc1b5; --zs:#6cc59a; --zs-bg:#1c3328; --dj:#9aaef0; --dj-bg:#232b45; --sm:#e0b45e; --sm-bg:#3a2f1a;
+  --warn:#ef8a73; --ok:#6cc59a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.35}
+h1{font-size:34px;font-weight:900;letter-spacing:.01em}
+h2{font-size:23px;font-weight:900;display:flex;gap:12px;align-items:baseline}
+h2 .no{font-family:var(--f-data);font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.08em}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{display:grid;gap:18px;min-width:0}
+.eyebrow{font-family:var(--f-data);font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.num{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+
+/* 刊头 */
+header{display:grid;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stats div{background:var(--surface);padding:12px 14px;display:grid;gap:2px}
+.stats b{font-family:var(--f-data);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);background:var(--wash);padding:8px 12px;border-radius:4px}
+
+/* 结论 */
+.thesis{font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.6;padding-left:18px;border-left:4px solid var(--accent)}
+
+/* 阶段标签 */
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.04em;vertical-align:2px}
+.zs{color:var(--zs);background:var(--zs-bg)} .dj{color:var(--dj);background:var(--dj-bg)} .sm{color:var(--sm);background:var(--sm-bg)}
+.pay{font-size:12px;color:var(--sm);white-space:nowrap}
+
+/* 阶段图例与分布 */
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.legend div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:4px;font-size:13px}
+.dist{display:grid;gap:10px}
+.bar{display:flex;height:30px;border-radius:5px;overflow:hidden;font-size:12px;font-weight:700}
+.bar div{display:flex;align-items:center;justify-content:center;color:var(--surface);min-width:0}
+.bar .zsb{background:var(--zs)} .bar .djb{background:var(--dj)} .bar .smb{background:var(--sm)}
+.matrix{width:100%;border-collapse:collapse;font-size:13px}
+.matrix th,.matrix td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.matrix th:first-child,.matrix td:first-child{text-align:left}
+.cell{display:inline-block;min-width:34px;padding:2px 0;border-radius:4px;font-family:var(--f-data);font-weight:600}
+.c0{color:var(--muted)}
+
+/* 必看卡片 */
+.musts{display:grid;gap:16px}
+.must{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 22px;display:grid;gap:12px;min-width:0}
+.must-head{display:flex;gap:14px;align-items:flex-start}
+.must-no{font-family:var(--f-data);font-size:28px;font-weight:600;color:var(--muted);line-height:1}
+.must-head h3{flex:1;min-width:0}
+.kv{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px 14px;font-size:14px}
+.kv dt{font-weight:700;color:var(--muted);font-size:13px;padding-top:1px}
+.kv dd{margin:0;min-width:0}
+
+/* 表格 */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{font-weight:700;text-align:left;color:var(--muted);font-size:12px;letter-spacing:.04em;background:var(--wash)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.nowrap{white-space:nowrap}
+
+/* 依据列表 */
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.facts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.view{background:var(--wash);border-radius:6px;padding:12px 16px;font-size:14px}
+.view b{color:var(--accent)}
+.src{font-size:12.5px;color:var(--muted)}
+
+/* 图 */
+figure{margin:0;display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;min-width:0}
+figcaption{font-size:12.5px;color:var(--muted)}
+.fig-title{font-weight:700;font-size:14px}
+svg text{fill:var(--ink);font-family:var(--f-body)}
+svg .t-muted{fill:var(--muted)}
+.hbar{display:grid;gap:12px}
+.hrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-size:13px}
+.track{display:flex;height:24px;border-radius:4px;overflow:hidden;background:var(--wash)}
+.track div{display:flex;align-items:center;padding:0 8px;font-family:var(--f-data);font-size:12px;font-weight:600;white-space:nowrap;color:var(--surface)}
+.seg-ok{background:var(--ok)} .seg-miss{background:var(--warn)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.subhead{display:grid;gap:6px}
+
+/* 招式 */
+.moves{counter-reset:m;display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.moves li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.moves li::before{counter-increment:m;content:counter(m);font-family:var(--f-data);font-weight:600;color:var(--muted)}
+.tag{font-size:12px;color:var(--muted);white-space:nowrap}
+
+.shenming{background:var(--sm-bg);border-radius:8px;padding:20px 22px;font-family:var(--f-display);font-size:17px;line-height:1.8;color:var(--ink)}
+.shenming .chip{font-family:var(--f-body)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+details summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14px}
+details summary:focus-visible{outline:2px solid var(--accent)}
+details > div{padding:0 0 4px}
+details .tbl{border:0;border-top:1px solid var(--line);border-radius:0}
+.ratio{display:inline-block;height:8px;background:var(--accent);border-radius:4px;vertical-align:middle}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+@media (max-width:640px){
+  h1{font-size:27px} .thesis{font-size:18px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .legend,.two{grid-template-columns:minmax(0,1fr)}
+  .hrow{grid-template-columns:minmax(0,1fr)}
+  .moves li{grid-template-columns:24px minmax(0,1fr)} .moves li .tag{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.health{display:flex;height:34px;border-radius:5px;overflow:hidden;font-size:12.5px;font-weight:700}
+.health div{display:flex;align-items:center;justify-content:center;color:var(--surface)}
+.g{background:var(--ok)} .y{background:var(--sm)} .rd{background:var(--warn)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:0}
+.decide{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sm);border-radius:6px;padding:16px 18px;display:grid;gap:8px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Nook · 每周维护 · 11-29</div>
+  <h1>PYMNTS 试用通过，HF Daily Papers 和 npj 升 A 层，4 件事等你决定</h1>
+  <div class="meta">
+    <span>2026-11-29（周日）</span>
+    <span>依据：雷达 11-25、11-28 附录 C，上周“下周关注”</span>
+    <span>检查于 2026-11-29</span>
+  </div>
+  <div class="stats">
+    <div><b>32</b><span>检查的信息源</span></div>
+    <div><b>11</b><span>清单变更</span></div>
+    <div><b>0</b><span>仓库内清理</span></div>
+    <div><b>94</b><span>待你确认删除</span></div>
+  </div>
+  <p class="note">上周的维护 PR #42 已按你的“都按建议”合并，#30、#34、#37 已关闭，共享目录的草稿副本已删除。本周 PR 只改 src/appendix/sources.md 和这份报告。</p>
+</header>
+
+<section aria-labelledby="s-decide">
+  <h2 id="s-decide"><span class="no">01</span>需要你决定的事</h2>
+  <div class="decide">
+    <p><b>1. 共享目录里 85 个满 30 天的旧文件是否删除？</b></p>
+    <p>10-24 至 10-29 留下的：网站、首页、雷达改版、专题模板的设计稿和截图 79 个（约 26 MB），nook/topics/ 下 3 份专题旧版，10-24、10-28 的雷达副本和 10-25 的维护报告副本 3 份。这些成品都已进了仓库，设计稿是改版过程中的中间稿。<b>建议</b>：全部删除；uploads/hearth/ 里你上传的 9 个文件保留。</p>
+  </div>
+  <div class="decide">
+    <p><b>2. 已合并 PR 留下的 8 个分支，请你在 GitHub 上删掉</b></p>
+    <p>第六次提。雷达分支合并时已自动删除，剩下 claude/project-thread-l9vc6e、benbeq、sugks3、fk7vdp 和 claude/maintenance-2026-11-01 至 11-22 四个维护分支。我这边删除远程分支被权限拦下了。<b>建议</b>：在仓库的 Branches 页面逐个删除，PR 页面能一键恢复。</p>
+  </div>
+  <div class="decide">
+    <p><b>3. 仓库里的测试随笔 notes/2026/2026-11-27-test.md 是否删除？</b></p>
+    <p>11-27 由另一位协作者 Willis 提交，状态是“草稿”，内容是测试文字，没有发布到站点。它不在草稿池里，我没有动。<b>建议</b>：先问一下 Willis；确认是测试就在下周 PR 里删掉。</p>
+  </div>
+  <div class="decide">
+    <p><b>4. Hacker News 首页数据已缺七次，要不要每天存一份快照？</b></p>
+    <p>本周又缺了两段（11-21 至 11-22、11-25 至 11-28），周三、周六抓取时只能拿到当时的首页，中间上过榜的条目会漏。<b>建议</b>：加一个每天一次的定时任务，把首页前 30 条存进 radar/hn/，雷达从快照里挑。这会新建定时任务，要你点头。</p>
+  </div>
+</section>
+
+<section aria-labelledby="s-health">
+  <h2 id="s-health"><span class="no">02</span>信息源健康度</h2>
+  <figure>
+    <div class="fig-title">32 个信息源的状态（A 层 10 个、B 层 4 个、C 层 18 个，按本周改后的层级）</div>
+    <div class="health" role="img" aria-label="正常 22 个，关注 9 个，失效 1 个">
+      <div class="g" style="width:69%">正常 22</div>
+      <div class="y" style="width:28%">关注 9</div>
+      <div class="rd" style="width:3%"></div>
+    </div>
+    <figcaption><span class="dot g"></span> 正常　<span class="dot y"></span> 关注　<span class="dot rd"></span> 失效 1（Finextra）。PYMNTS 试用通过，回到正常；Interconnects、Ground Truths、First Bank of Wiz 更新放缓，arXiv 两周没有入选，记为关注。</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>信息源</th><th>层级</th><th>两周引用</th><th>问题</th><th>动作</th></tr></thead>
+    <tbody>
+      <tr><td><span class="dot g"></span> PYMNTS · AI</td><td>A</td><td class="num">5</td><td>两周 5 条入选，含 BNY 与微软的国债谈判、Google 钱包只读授权，入选前都对过一手公告</td><td>结束试用，留在 A 层</td></tr>
+      <tr><td><span class="dot y"></span> HF Daily Papers</td><td>B → A</td><td class="num">3</td><td>11-25、11-28 共 3 条入选；但 API 最新一天停在 11-24</td><td>升回 A 层，下周看 API 是否恢复</td></tr>
+      <tr><td><span class="dot g"></span> npj Digital Medicine</td><td>B → A</td><td class="num">4</td><td>11-21、11-28 各 2 条入选，SaFE-Scale 进了 11-28 必看</td><td>升到 A 层，医疗线的主源</td></tr>
+      <tr><td><span class="dot y"></span> Interconnects</td><td>B → C</td><td class="num">0</td><td>最新一篇是 11-14，两周没有更新</td><td>降到 C 层</td></tr>
+      <tr><td><span class="dot y"></span> First Bank of Wiz</td><td>B → C</td><td class="num">0</td><td>两个周六都没有 AI 相关的文章</td><td>降到 C 层</td></tr>
+      <tr><td><span class="dot y"></span> arXiv</td><td>A</td><td class="num">0</td><td>11-21 至 11-28 四期没有直接入选，好论文多经 HF Daily Papers 进来</td><td>写进说明，再空一周就降级</td></tr>
+      <tr><td><span class="dot y"></span> Hacker News</td><td>A</td><td class="num">3</td><td>首页数据又缺两段，共七次</td><td>见第 01 节第 4 件事</td></tr>
+      <tr><td><span class="dot y"></span> STAT</td><td>B</td><td class="num">0</td><td>11-21、11-28 都没有入选，相关条目多在 STAT+ 后面</td><td>写进说明，留在 B 层</td></tr>
+      <tr><td><span class="dot g"></span> Anthropic</td><td>A</td><td class="num">3</td><td>企业服务的零数据保留一条是从 PYMNTS 发现的，原文在 claude.com/resources</td><td>说明里加上这个列表页</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">其余关注项：Ground Truths 最新 11-15，Lilian Weng 最新 07-04，都在 C 层，12-05 扫 C 层时再看。BIS 和 NEJM AI 仍返回 404，GitHub Trending 仍不写日期，按约定只标不可用。</p>
+</section>
+
+<section aria-labelledby="s-change">
+  <h2 id="s-change"><span class="no">03</span>清单变更</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>变更</th><th>信息源</th><th>理由</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip zs">升级</span></td><td>HF Daily Papers：B → A</td><td>两期 3 条入选</td><td>雷达 11-25、11-28 附录 C</td></tr>
+      <tr><td><span class="chip zs">升级</span></td><td>npj Digital Medicine：B → A</td><td>两个周六各 2 条入选</td><td>雷达 11-21、11-28 附录 C</td></tr>
+      <tr><td><span class="chip sm">降级</span></td><td>Interconnects：B → C</td><td>两周没有更新</td><td>11-29 实测</td></tr>
+      <tr><td><span class="chip sm">降级</span></td><td>First Bank of Wiz：B → C</td><td>连续两个周六没有引用</td><td>雷达 11-21、11-28 附录 C</td></tr>
+      <tr><td><span class="chip zs">新增</span></td><td>FCA · 智能体 AI：C 层</td><td>11-25 引用过，英国金融监管对智能体的一手表态</td><td>雷达 11-25 附录 C</td></tr>
+      <tr><td><span class="chip dj">修订</span></td><td>PYMNTS：去掉“试用”</td><td>两周 5 条入选</td><td>雷达 11-25、11-28 附录 C</td></tr>
+      <tr><td><span class="chip dj">修订</span></td><td>Anthropic：加扫 claude.com/resources</td><td>11-25 一条从二手来源才发现</td><td>雷达 11-25 附录 C</td></tr>
+      <tr><td><span class="chip dj">修订</span></td><td>arXiv：注明两周没有直接入选</td><td>再空一周就降级</td><td>雷达 11-21 至 11-28 附录 C</td></tr>
+      <tr><td><span class="chip dj">修订</span></td><td>Hacker News：注明第六、七次缺数据</td><td>11-21 至 11-22、11-25 至 11-28</td><td>雷达 11-25、11-28 附录 C</td></tr>
+      <tr><td><span class="chip dj">修订</span></td><td>STAT：注明两个周六没有入选</td><td>相关条目多在付费墙后</td><td>雷达 11-21、11-28 附录 C</td></tr>
+      <tr><td><span class="chip dj">修订</span></td><td>“最近更新”和实测日期改为 11-29</td><td>本周复测</td><td>11-29 实测</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">反复引用的二手来源只有 PYMNTS 一个，它背后的一手来源（BNY、Google、Anthropic）都已在清单里或靠公告页直接核对，不另加源。变更已写进 src/appendix/sources.md 的变更记录。11-18 期不在词表里的旧标签还等你定改不改。</p>
+</section>
+
+<section aria-labelledby="s-pay">
+  <h2 id="s-pay"><span class="no">04</span>付费内容</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>信息源</th><th>本周被挡的内容</th><th>建议</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pay">💰</span> STAT+</td><td>AI 读片进放射科的一篇（11-27）</td><td>维持上周判断，写医疗章节时再订</td></tr>
+      <tr><td><span class="pay">💰</span> Lenny's Newsletter</td><td>Claire Vo 一期只有视频，评分按节目简介和公开片段打</td><td>继续只读免费部分</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="s-clean">
+  <h2 id="s-clean"><span class="no">05</span>清理</h2>
+  <div class="two">
+    <figure>
+      <div class="fig-title">已清理（仓库内，可恢复）</div>
+      <p>无。drafts/inbox/ 只有注意力机制一份，已延到 12-22；仓库里没有临时文件。</p>
+    </figure>
+    <figure>
+      <div class="fig-title">待你确认</div>
+      <p>共享目录旧文件 85 个、已合并分支 8 个、测试随笔 1 份，共 94 项，见第 01 节。artifact 没有新的候选。</p>
+    </figure>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>位置</th><th>现状</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td>本项目 artifact</td><td>与上周相同，3 个，都是 10-23 的；两个你决定保留，“Nook 雷达 2026-10-24”实际已删除</td><td>不动</td></tr>
+      <tr><td>共享目录 /mnt/project-files/</td><td>117 个文件，满 30 天的 94 个：设计稿和截图 79、专题旧版 3、交付副本 3、你的上传 9</td><td>前 85 个见第 01 节，上传保留</td></tr>
+      <tr><td>仓库</td><td>drafts/inbox/ 1 份草稿（未到期），notes/ 下 1 份测试随笔，8 个已合并分支</td><td>见第 01 节</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">清理范围只限本项目。11-27 新增的随笔编辑设计稿（nook/notes-cms/）未满 30 天，不在本次清单里。</p>
+</section>
+
+<section aria-labelledby="s-next">
+  <h2 id="s-next"><span class="no">06</span>下周关注</h2>
+  <ul class="facts">
+    <li><span class="dot y"></span><span>12-05 是本月第一个周六，扫 C 层 18 个源，看哪些可以移除；Finextra 同日重试。</span></li>
+    <li><span class="dot y"></span><span>HF Daily Papers 的 API 是否恢复更新；不恢复就改抓网页。</span></li>
+    <li><span class="dot y"></span><span>arXiv 再空一周就降到 B 层。</span></li>
+    <li><span class="dot g"></span><span>草稿“注意力机制”12-22 到期，只能归档或删除。</span></li>
+  </ul>
+  <p class="small muted">上周关注的几项：PYMNTS 补位成功，金融线两周 5 条。HF Daily Papers 降级后反而入选 3 条，本周升回。Hacker News 又缺两次，见第 01 节。共享目录的旧文件按预告列给你了。</p>
+</section>
+
+<footer>Nook · 每周维护 · 每周日一份 · 规则见仓库 meta/workflow.md</footer>
+</div>
